@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Government Schemes - AgriAdvisor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-lg-8 mx-auto text-center" style="color: #ffffff;">
+                <h1 class="fw-bold">Agricultural Government Schemes</h1>
+                <p class="lead">Stay informed about the latest government initiatives and support programs for farmers</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <div class="mb-4">
+                            <form class="d-flex" method="GET" action="{{ url_for('government_schemes') }}">
+                                <input class="form-control me-2" type="search" name="query" placeholder="Search schemes..." value="{{ request.args.get('query', '') }}" aria-label="Search">
+                                <button class="btn btn-outline-agriculture" type="submit">Search</button>
+                            </form>
+                        </div>
+                        
+                        <div id="schemes-container">
+                            {% for scheme in schemes %}
+                            <div class="card scheme-card mb-3">
+                                <div class="card-body">
+                                    <h3 class="card-title">{{ scheme.name }}</h3>
+                                    <p class="card-text">{{ scheme.description }}</p>
+                                    
+                                    <div class="row mt-3">
+                                        <div class="col-md-6">
+                                            <h5><i class="fas fa-check-circle text-success me-2"></i>Eligibility</h5>
+                                            <p>{{ scheme.eligibility }}</p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <h5><i class="fas fa-gift text-success me-2"></i>Benefits</h5>
+                                            <p>{{ scheme.benefits }}</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="text-end mt-3">
+                                        {% if scheme.search_fallback %}
+                                        <a href="{{ scheme.search_fallback }}" target="_blank" class="btn btn-outline-secondary me-2">
+                                            <i class="fas fa-search me-1"></i> Search on Google
+                                        </a>
+                                        {% endif %}
+                                        <a href="{{ scheme.link }}" target="_blank" class="btn btn-agriculture">
+                                            Visit Official Website <i class="fas fa-external-link-alt ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="mb-3">How to Apply for Government Schemes</h3>
+                        <p>Navigating the application process for government agricultural schemes can be complex. Here's a general guide to help you access these benefits:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">1</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Document Preparation</h5>
+                                        <p>Gather essential documents including land records, Aadhaar card, bank account details, passport-sized photographs, and caste certificate (if applicable).</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">2</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Visit Local Agriculture Office</h5>
+                                        <p>Approach your district's Agriculture Department or nearest Krishi Vigyan Kendra (KVK) for scheme-specific guidance and application forms.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">3</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Online Application</h5>
+                                        <p>Many schemes now offer online application. Visit the official websites or use dedicated portals like DBT Agriculture or PM Kisan portal.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">4</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Follow Up</h5>
+                                        <p>Track your application status regularly through the scheme's portal or at your local agriculture office. Note down any application reference numbers provided.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">5</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Seek Assistance</h5>
+                                        <p>If facing difficulties, seek help from Agriculture Extension Officers, Common Service Centers (CSCs), or local agricultural universities.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="d-flex">
+                                    <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="min-width: 50px; height: 50px;">
+                                        <h4 class="mb-0">6</h4>
+                                    </div>
+                                    <div>
+                                        <h5>Benefit Disbursement</h5>
+                                        <p>Once approved, benefits are typically transferred directly to your registered bank account through Direct Benefit Transfer (DBT).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-success mt-3">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i class="fas fa-info-circle fa-2x"></i>
+                                </div>
+                                <div>
+                                    <h5 class="alert-heading">Need Help?</h5>
+                                    <p class="mb-0">For personalized assistance with scheme applications, you can contact the Kisan Call Center at 1800-180-1551, which provides information in local languages.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Simple search functionality for schemes
+    document.addEventListener('DOMContentLoaded', function() {
+        // Use the form with class 'd-flex' that already exists in the template
+        const searchForm = document.querySelector('form.d-flex');
+        const searchInput = document.querySelector('input[name="query"]');
+        const schemeCards = document.querySelectorAll('.scheme-card');
+        
+        if (searchForm && searchInput) {
+            // Client-side filtering is now handled by the server-side search
+            // This form already submits to the government_schemes route
+            console.log('Search form initialized');
+            
+            // Optional: add instant filtering while typing
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                if (searchTerm === '') {
+                    // If search is cleared client-side, show all current cards
+                    schemeCards.forEach(card => {
+                        card.style.display = 'block';
+                    });
+                }
+            });
+        } else {
+            console.log('Search form elements not found');
+        }
+    });
+</script>
+{% endblock %}

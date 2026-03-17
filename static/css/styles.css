@@ -1,0 +1,386 @@
+/* Custom styles for Agricultural Advisory website */
+
+/* Custom variables for agricultural theme */
+:root {
+  --agri-green-dark: #1b5e20;
+  --agri-green: #2e7d32;
+  --agri-green-light: #4caf50;
+  --agri-green-pale: #a5d6a7;
+  --agri-brown: #795548;
+  --agri-beige: #e5d3b3;
+  --agri-earth: #8d6e63;
+}
+
+/* Logo styling */
+.navbar-logo {
+
+
+  border-radius: 1000px;
+  /* transform: scale(1.5); */
+  height: 45px;
+  width: auto;
+}
+
+.footer-logo {
+  border-radius: 1000px;
+  height: 40px;
+  width: auto;
+}
+
+/* General styles */
+body {
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Section headers */
+.section-header {
+  color: var(--agri-green);
+}
+
+/* Override some Bootstrap dark theme elements for agricultural theme */
+.navbar {
+  background-color: var(--agri-green-dark) !important;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dropdown-menu {
+  background-color: var(--agri-green) !important;
+  border: none;
+}
+
+.dropdown-item {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+  background-color: var(--agri-green-dark) !important;
+  color: #fff !important;
+}
+
+/* Hero section styling with carousel */
+.hero-section {
+  color: white;
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+}
+
+#heroCarousel, 
+.carousel, 
+.carousel-inner, 
+.carousel-item {
+  height: 100%;
+}
+
+.carousel-image {
+  height: 100%;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.carousel-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+  z-index: 1;
+}
+
+.hero-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-box {
+  border-radius: 0.5rem;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  height: 100%;
+  color: var(--agri-beige); /* Change text color to beige */
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--agri-green);
+}
+
+.feature-box h3 {
+  color: var(--agri-green-light); /* Make headings green */
+}
+
+/* Form styling */
+.form-container {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-control:focus {
+  border-color: var(--agri-green);
+  box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
+/* Custom buttons */
+.btn-agriculture {
+  background-color: var(--agri-green);
+  border-color: var(--agri-green);
+  color: white;
+}
+
+.btn-agriculture:hover {
+  background-color: var(--agri-green-dark);
+  border-color: var(--agri-green-dark);
+  color: white;
+}
+
+.btn-outline-agriculture {
+  border-color: var(--agri-green);
+  color: var(--agri-green);
+}
+
+.btn-outline-agriculture:hover {
+  background-color: var(--agri-green);
+  color: white;
+}
+
+/* Card styling */
+.card {
+  border: none;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer styling */
+footer {
+  background-color: var(--agri-green-dark);
+  color: white;
+  padding: 3rem 0;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: white;
+}
+
+/* Recommendation result styling */
+.recommendation-result {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    padding: 2rem;
+    margin-top: 4rem;
+    margin-bottom: 3rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    clear: both;
+}
+
+.recommendation-result h3 {
+    color: var(--agri-green-dark);
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.recommendation-result .card {
+    border: 1px solid #e0e0e0;
+    margin-bottom: 1.5rem;
+    box-shadow: none;
+    transform: none !important;
+}
+
+.recommendation-result .card:hover {
+    transform: none !important;
+    box-shadow: none;
+}
+
+.recommendation-result .card-header {
+    background-color: var(--agri-green);
+    color: white;
+    padding: 1.25rem;
+    border-bottom: none;
+}
+
+.recommendation-result .card-header h4 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.recommendation-result .card-body {
+    padding: 1.5rem;
+    background-color: #201e1e;
+}
+
+.recommendation-result .alert {
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+    background-color: #e3f2fd;
+    border-color: #90caf9;
+    color: #0d47a1;
+}
+
+/* NPK Progress bars */
+.npk-progress {
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 0.5rem;
+}
+
+.npk-progress .progress {
+    height: 30px;
+    margin-bottom: 1rem;
+    border-radius: 15px;
+    background-color: #e9ecef;
+}
+
+.npk-progress .progress-bar {
+    font-weight: bold;
+    font-size: 0.9rem;
+    line-height: 30px;
+    border-radius: 15px;
+}
+
+.npk-label {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Fertilizer icon container */
+.fertilizer-icon {
+    width: 120px;
+    height: 120px;
+    background-color: var(--agri-green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fertilizer-icon i {
+    font-size: 3rem;
+    color: white;
+}
+
+/* Responsive adjustments for recommendation */
+@media (max-width: 768px) {
+    .recommendation-result {
+        margin-top: 3rem;
+        padding: 1.5rem;
+    }
+
+    .npk-progress {
+        margin-bottom: 2rem;
+    }
+
+    .recommendation-result h3 {
+        font-size: 1.75rem;
+/* Dropdown menu specific styles */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  z-index: 1000;
+  min-width: 12rem;
+  padding: 0.5rem 0;
+  margin: 0;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 1.5rem;
+  clear: both;
+  text-align: inherit;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hero-section {
+    height: 450px;
+  }
+  
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+  
+  .feature-box {
+    margin-bottom: 1.5rem;
+  }
+  
+  .carousel-indicators {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    height: 400px;
+  }
+  
+  .hero-content {
+    padding: 0 1rem;
+  }
+}

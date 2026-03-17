@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+
+{% block title %}Crop Recommendation - AgriAdvisor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4" style="color: rgba(254, 254, 254, 0.5);">
+            <div class="col-lg-8 mx-auto text-center">
+                <h1 class="fw-bold" >Crop Recommendation</h1>
+                <p class="lead">Get personalized crop suggestions based on your soil and environmental conditions</p>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Data Entry Options -->
+                <div class="btn-group w-100 mb-4" role="group">
+                    <button type="button" class="btn btn-lg btn-outline-success" onclick="showManualEntry()" id="manualEntryBtn">Manual Data Entry</button>
+                </div>
+
+                <!-- Smart Data Entry Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="mb-4">Smart Data Entry</h3>
+
+                        <script>
+                            function showManualEntry() {
+                                document.getElementById('pdfUploadSection').style.display = 'none';
+                                document.getElementById('manualEntrySection').style.display = 'block';
+                                document.getElementById('manualEntryBtn').classList.add('active');
+                                document.getElementById('pdfUploadBtn').classList.remove('active');
+                            }
+
+                            function showPdfUpload() {
+                                document.getElementById('manualEntrySection').style.display = 'none';
+                                document.getElementById('pdfUploadSection').style.display = 'block';
+                                document.getElementById('pdfUploadBtn').classList.add('active');
+                                document.getElementById('manualEntryBtn').classList.remove('active');
+                            }
+
+                            // Show manual entry by default
+                            window.onload = function() {
+                                showManualEntry();
+                            }
+                        </script>
+                        <form method="post" action="{{ url_for('crop_recommendation') }}" class="needs-validation" enctype="multipart/form-data" novalidate>
+                            {{ form.hidden_tag() }}
+                            
+                            
+                            
+                            <!-- PDF Upload Section -->
+                            <div id="pdfUploadSection" style="display: none;">
+                                <div class="row mb-4">
+                                    <div class="col-md-12">
+                                        <label for="soil_test_pdf" class="form-label">Upload Soil Test Report (PDF)</label>
+                                        {{ form.soil_test_pdf(class="form-control", id="soil_test_pdf") }}
+                                        {% if form.soil_test_pdf.errors %}
+                                            <div class="invalid-feedback d-block">
+                                                {% for error in form.soil_test_pdf.errors %}
+                                                    {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                        {% endif %}
+                                        <small class="form-text text-muted">Upload a PDF soil test report to automatically extract N, P, K and pH values</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manual Entry Section -->
+                            <div id="manualEntrySection" style="display: none;">
+                            
+                            {% if processed_data and processed_data.weather_data %}
+                            <!-- Weather Data Display -->
+                            <div class="alert alert-info mb-4">
+                                <h5 class="alert-heading"><i class="fas fa-cloud"></i> Weather Data for {{ form.location.data }}</h5>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <p class="mb-1"><strong>Temperature:</strong> {{ processed_data.weather_data.temperature }}°C</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="mb-1"><strong>Humidity:</strong> {{ processed_data.weather_data.humidity }}%</p>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <p class="mb-1"><strong>Rainfall:</strong> {{ processed_data.weather_data.rainfall }}mm</p>
+                                    </div>
+                                </div>
+                                <small>Weather data has been automatically filled in the form below.</small>
+                            </div>
+                            {% endif %}
+                            
+                            {% if processed_data and processed_data.soil_data %}
+                            <!-- Soil Data Display -->
+                            <div class="alert alert-success mb-4">
+                                <h5 class="alert-heading"><i class="fas fa-flask"></i> Extracted Soil Test Data</h5>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <p class="mb-1"><strong>Nitrogen:</strong> {{ processed_data.soil_data.nitrogen }} kg/ha</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="mb-1"><strong>Phosphorus:</strong> {{ processed_data.soil_data.phosphorus }} kg/ha</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="mb-1"><strong>Potassium:</strong> {{ processed_data.soil_data.potassium }} kg/ha</p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <p class="mb-1"><strong>pH:</strong> {{ processed_data.soil_data.ph }}</p>
+                                    </div>
+                                </div>
+                                <small>Soil data has been automatically filled in the form below.</small>
+                            </div>
+                            {% endif %}
+                            
+                            <h5 class="mb-3 mt-4">Manual Data Entry</h5>
+                            <p class="text-muted mb-4">You can manually enter values below, or they will be filled automatically from your soil test report and weather data.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="nitrogen" class="form-label">Nitrogen (N) Content</label>
+                                    <div class="input-group">
+                                        {{ form.nitrogen(class="form-control", id="nitrogen", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.nitrogen.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.nitrogen.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 0-140 kg/ha</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phosphorus" class="form-label">Phosphorus (P) Content</label>
+                                    <div class="input-group">
+                                        {{ form.phosphorus(class="form-control", id="phosphorus", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.phosphorus.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.phosphorus.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 5-145 kg/ha</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="potassium" class="form-label">Potassium (K) Content</label>
+                                    <div class="input-group">
+                                        {{ form.potassium(class="form-control", id="potassium", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.potassium.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.potassium.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 5-205 kg/ha</small>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="ph" class="form-label">pH Level</label>
+                                    {{ form.ph(class="form-control", id="ph", placeholder="Enter value") }}
+                                    {% if form.ph.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.ph.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 3.5-10</small>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="temperature" class="form-label">Temperature (°C)</label>
+                                    {{ form.temperature(class="form-control", id="temperature", placeholder="Enter value") }}
+                                    {% if form.temperature.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.temperature.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 8-45°C</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="humidity" class="form-label">Humidity (%)</label>
+                                    {{ form.humidity(class="form-control", id="humidity", placeholder="Enter value") }}
+                                    {% if form.humidity.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.humidity.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 14-100%</small>
+                                </div>
+                                
+                            </div>
+                            <!-- Form submission button -->
+                            <div class="d-grid gap-2 mt-4">
+                                {{ form.submit(class="btn btn-agriculture btn-lg") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                {% if recommendation %}
+                <div class="recommendation-result card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h3 class="mb-3">Recommended Crop</h3>
+                        <div class="row">
+                            <div class="col-md-3 text-center mb-3 mb-md-0">
+                                <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 120px; height: 120px;">
+                                    <i class="fas fa-seedling fa-4x"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <h4>Primary Recommendation: {{ recommendation.crop }}</h4>
+                                <p class="mb-2"><strong>Confidence:</strong> {{ recommendation.confidence }}</p>
+                                <p class="mb-3">{{ recommendation.description }}</p>
+                                
+                                <h5>Alternative Recommendations:</h5>
+                                <ul class="list-unstyled">
+                                {% for alt in recommendation.alternatives %}
+                                    <li class="mb-1">{{ alt.crop }} ({{ alt.confidence }})</li>
+                                {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-body p-4">
+                        <h3 class="mb-3">How to Use Crop Recommendations</h3>
+                        <p>Our crop recommendation system analyzes multiple factors to suggest the most suitable crops for your specific conditions. Here's how to make the most of these recommendations:</p>
+                        
+                        <div class="accordion mt-3" id="accordionCropGuide">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        Getting Accurate Soil Data
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionCropGuide">
+                                    <div class="accordion-body">
+                                        <p>For the most accurate recommendations, get your soil tested at a certified laboratory. Most agricultural universities and agricultural departments offer soil testing services. Alternatively, you can use at-home soil test kits for basic N-P-K levels and pH values.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Understanding Environmental Factors
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionCropGuide">
+                                    <div class="accordion-body">
+                                        <p>Temperature, humidity, and rainfall data can be obtained from local weather stations or agricultural extension offices. For temperature and humidity, use the average values for the growing season you're planning for. For rainfall, use the expected precipitation during the crop's growth cycle.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Implementing Recommendations
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionCropGuide">
+                                    <div class="accordion-body">
+                                        <p>Once you receive a crop recommendation, research the specific variety that suits your region. Consider market demand, water availability, and your resources before making a final decision. For best results, combine our recommendations with advice from local agricultural extension officers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block title %}Fertilizer Recommendation - AgriAdvisor{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4" style="color: rgba(254, 254, 254, 0.5);">
+            <div class="col-lg-8 mx-auto text-center" >
+                <h1 class="fw-bold">Fertilizer Recommendation</h1>
+                <p class="lead">Get personalized fertilizer suggestions based on your soil conditions and crop type</p>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center"  style="height: 100%">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm mb-4"  style="height: 30rem" >
+                    <div class="card-body p-4">
+                        <h3 class="mb-4">Input Your Data</h3>
+                        <form method="post" action="{{ url_for('fertilizer_recommendation') }}" class="needs-validation" novalidate>
+                            {{ form.hidden_tag() }}
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label for="crop_type" class="form-label">Crop Type</label>
+                                    {{ form.crop_type(class="form-select", id="crop_type") }}
+                                    {% if form.crop_type.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.crop_type.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="nitrogen" class="form-label">Nitrogen (N) Content</label>
+                                    <div class="input-group">
+                                        {{ form.nitrogen(class="form-control", id="nitrogen", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.nitrogen.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.nitrogen.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 0-140 kg/ha</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="phosphorus" class="form-label">Phosphorus (P) Content</label>
+                                    <div class="input-group">
+                                        {{ form.phosphorus(class="form-control", id="phosphorus", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.phosphorus.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.phosphorus.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 5-145 kg/ha</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="potassium" class="form-label">Potassium (K) Content</label>
+                                    <div class="input-group">
+                                        {{ form.potassium(class="form-control", id="potassium", placeholder="Enter value") }}
+                                        <span class="input-group-text">kg/ha</span>
+                                    </div>
+                                    {% if form.potassium.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.potassium.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 5-205 kg/ha</small>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-4 mb-3">
+                                    <label for="ph" class="form-label">pH Level</label>
+                                    <div class="input-group">
+                                        {{ form.ph(class="form-control", id="ph", placeholder="Enter pH value") }}
+                                    </div>
+                                    {% if form.ph.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.ph.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Typical range: 5.5-7.5</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="rainfall" class="form-label">Rainfall</label>
+                                    <div class="input-group">
+                                        {{ form.rainfall(class="form-control", id="rainfall", placeholder="Enter value") }}
+                                        <span class="input-group-text">mm</span>
+                                    </div>
+                                    {% if form.rainfall.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.rainfall.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Annual rainfall</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="humidity" class="form-label">Humidity</label>
+                                    <div class="input-group">
+                                        {{ form.humidity(class="form-control", id="humidity", placeholder="Enter value") }}
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    {% if form.humidity.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {% for error in form.humidity.errors %}
+                                                {{ error }}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                    <small class="form-text text-muted">Average humidity</small>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                {{ form.submit(class="btn btn-agriculture btn-lg") }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                {% if recommendation %}
+                <div class="recommendation-result" style="margin-bottom: 100px;">
+                    <h3 class="text-center">Recommended Fertilizer</h3>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="fertilizer-icon">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <div class="npk-progress">
+                                <div class="npk-label">Nitrogen (N)</div>
+                                <div class="progress">
+                                    {% set n_percent = (recommendation.npk_values.split(', ')[0].split(': ')[1].split(' ')[0]|int / 150 * 100)|round|int %}
+                                    {% set n_percent = [n_percent, 100]|min %}
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: {{ n_percent }}%" 
+                                        aria-valuenow="{{ n_percent }}" aria-valuemin="0" aria-valuemax="100">{{ n_percent }}%</div>
+                                </div>
+                                
+                                <div class="npk-label mt-3">Phosphorus (P)</div>
+                                <div class="progress">
+                                    {% set p_percent = (recommendation.npk_values.split(', ')[1].split(': ')[1].split(' ')[0]|int / 150 * 100)|round|int %}
+                                    {% set p_percent = [p_percent, 100]|min %}
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width: {{ p_percent }}%" 
+                                        aria-valuenow="{{ p_percent }}" aria-valuemin="0" aria-valuemax="100">{{ p_percent }}%</div>
+                                </div>
+                                
+                                <div class="npk-label mt-3">Potassium (K)</div>
+                                <div class="progress">
+                                    {% set k_percent = (recommendation.npk_values.split(', ')[2].split(': ')[1].split(' ')[0]|int / 150 * 100)|round|int %}
+                                    {% set k_percent = [k_percent, 100]|min %}
+                                    <div class="progress-bar bg-danger" role="progressbar" style="width: {{ k_percent }}%" 
+                                        aria-valuenow="{{ k_percent }}" aria-valuemin="0" aria-valuemax="100">{{ k_percent }}%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h4 class="mb-0">{{ recommendation.fertilizer }}</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-4">
+                                        <h5 class="card-title mb-3">Application Information</h5>
+                                        <p class="card-text mb-2"><strong>Rate:</strong> {{ recommendation.application_rate }}</p>
+                                        <p class="card-text mb-2"><strong>For:</strong> {{ recommendation.crop_type }} crop</p>
+                                        <p class="card-text mb-2"><strong>Current Levels:</strong> {{ recommendation.npk_values }}</p>
+                                        <p class="card-text"><strong>Growing Conditions:</strong> pH: {{ recommendation.growing_conditions.ph }}, Rainfall: {{ recommendation.growing_conditions.rainfall }} mm, Humidity: {{ recommendation.growing_conditions.humidity }}%</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="card-title mb-3">Recommendation Details</h5>
+                                        <p class="card-text">{{ recommendation.description }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mt-4">
+                                <i class="fas fa-info-circle me-2"></i> This recommendation is generated using a machine learning model based on your input parameters. For best results, consult with a local agricultural extension officer.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="card border-0 shadow-sm mt-4" style="height: 30rem;">
+                    <div class="card-body p-4" style="margin-top: 100px;">
+                        <h3 class="mb-3">Fertilizer Application Guidelines</h3>
+                        <p>Proper fertilizer application is crucial for maximizing crop yields while minimizing environmental impact. Follow these guidelines for best results:</p>
+                        
+                        <div class="accordion mt-3" id="accordionFertilizerGuide">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        Timing of Application
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionFertilizerGuide">
+                                    <div class="accordion-body">
+                                        <p>Apply fertilizers at the right plant growth stage for maximum efficiency. Typically, a split application is recommended - applying part of the fertilizer at planting and the remainder during critical growth stages. Avoid applying fertilizers when heavy rain is expected to prevent runoff.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Application Methods
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionFertilizerGuide">
+                                    <div class="accordion-body">
+                                        <p>Consider using precision application techniques such as band placement, broadcasting, or side-dressing depending on your crop and soil conditions. For sandy soils, multiple small applications are better than a single large dose. For clayey soils, ensure proper incorporation to prevent surface runoff.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Balancing Nutrients
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionFertilizerGuide">
+                                    <div class="accordion-body">
+                                        <p>Maintain a balanced nutrient approach. Over-application of one nutrient can interfere with the uptake of others. Consider using soil-specific and crop-specific fertilizer blends for optimum results. Remember that micronutrients, though required in small quantities, are essential for plant health and yield.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                        Safety Precautions
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionFertilizerGuide">
+                                    <div class="accordion-body">
+                                        <p>Always wear appropriate protective gear when handling fertilizers. Store fertilizers in a dry place, away from children, pets, and water sources. Follow the manufacturer's guidelines for application rates and safety protocols. Calibrate your application equipment regularly for accurate dosage.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
